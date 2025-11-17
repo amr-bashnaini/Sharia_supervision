@@ -69,14 +69,13 @@ public class UserService {
     }
 
     public boolean login(String userName, String rawPassword) {
-        User user = userRepository.findByUserName(userName)
-                .orElse(null);
-
+        User user = userRepository.findByUserName(userName).orElse(null);
         if (user == null) {
             return false; // user not found
         }
 
-        // Compare raw password with hashed password
-        return new BCryptPasswordEncoder().matches(rawPassword, user.getPassword());
+        // Use the existing encoder instance
+        return passwordEncoder.matches(rawPassword, user.getPassword());
     }
+
 }

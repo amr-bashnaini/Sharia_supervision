@@ -15,9 +15,12 @@ import java.util.List;
 public class UserController {
 
     private final UserService userService;
+    private final JwtUtil jwtUtil;   // <-- ADD THIS
 
-    public UserController(UserService userService) {
+    // ----- Inject JwtUtil in constructor -----
+    public UserController(UserService userService, JwtUtil jwtUtil) {
         this.userService = userService;
+        this.jwtUtil = jwtUtil;       // <-- ASSIGN HERE
     }
 
     // ----------------------- USER CRUD -----------------------
@@ -64,9 +67,9 @@ public class UserController {
             return ResponseEntity.status(401).body("Invalid username or password!");
         }
 
-        String token = JwtUtil.generateToken(loginRequest.getUserName());
+        // <<< FIXED >>> now jwtUtil is available
+        String token = jwtUtil.generateToken(loginRequest.getUserName());
 
         return ResponseEntity.ok(token);
     }
-
 }
